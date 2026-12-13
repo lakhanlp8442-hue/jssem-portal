@@ -71,6 +71,10 @@ def subject_experts_view(request):
     return render(request, 'journal/subject_experts.html')
 
 
+def english_editing_view(request):
+    return render(request, 'journal/english_editing.html')
+
+
 def editor_policy_view(request):
     return render(request, 'journal/editor_policy.html')
 

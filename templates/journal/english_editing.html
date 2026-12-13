@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% block title %}English Language Editing Services - JSSEM{% endblock %}
+
+{% block content %}
+<div class="content-card">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+        <div>
+            <h4 class="fw-bold mb-1">English Language Editing Services</h4>
+            <p class="text-muted small mb-0">Academic Language Proofreading, Grammar Refinement &amp; Manuscript Copyediting &bull; JSSEM</p>
+        </div>
+        <a href="{% url 'editorial_board' %}" class="btn btn-outline-primary btn-sm fw-semibold">
+            &larr; View Editorial Board
+        </a>
+    </div>
+
+    <div class="p-3 bg-light rounded-3 border border-info mb-4">
+        <span class="badge bg-info text-dark mb-2">Language Editor &bull; English Editing Services</span>
+        <h5 class="fw-bold mb-1 text-dark">Dr. Ravi Vaishnav</h5>
+        <p class="small fw-semibold text-secondary mb-1">Assistant Professor (English)</p>
+        <p class="small text-secondary mb-1">PhD, MSc (English Literature), NET JRF &amp; SET</p>
+        <p class="small text-muted mb-1">Govt. Girls College, Bundi, Rajasthan</p>
+        <p class="small text-muted mb-1"><strong>Official Email:</strong> rjbu201710003864@rajasthan.in</p>
+        <p class="small text-muted mb-0"><strong>Email:</strong> ravivaishnav.literature@gmail.com</p>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-6">
+            <div class="p-3 border rounded-3 h-100">
+                <h6 class="fw-bold text-primary mb-2">Scope of English Editing Support</h6>
+                <ul class="small text-muted ps-3 mb-0">
+                    <li class="mb-2"><strong>Grammar &amp; Mechanics:</strong> Comprehensive correction of grammar, punctuation, spelling, and UK/academic English consistency.</li>
+                    <li class="mb-2"><strong>Clarity &amp; Academic Tone:</strong> Sentence restructuring, vocabulary enhancement, and logical flow improvement for scholarly manuscripts.</li>
+                    <li class="mb-2"><strong>Formatting &amp; Style Alignment:</strong> Ensuring adherence to JSSEM author guidelines, citations, and abstract clarity.</li>
+                    <li class="mb-0"><strong>Pre-Publication Review:</strong> Final language quality check prior to peer review or final typesetting.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="p-3 border rounded-3 h-100">
+                <h6 class="fw-bold text-primary mb-2">How to Request Language Editing</h6>
+                <ol class="small text-muted ps-3 mb-3">
+                    <li class="mb-2">Prepare your manuscript in MS Word (<code>.doc</code> or <code>.docx</code>) format following JSSEM guidelines.</li>
+                    <li class="mb-2">Send your manuscript or language editing inquiry directly to the Language Editor via email.</li>
+                    <li class="mb-0">Once language refinement is complete, upload the final <code>.doc</code> / <code>.docx</code> manuscript through the online submission portal.</li>
+                </ol>
+                <div class="p-2 bg-light rounded border small text-muted">
+                    <strong>Direct Contact for Editing Queries:</strong><br>
+                    <strong>Official Email:</strong> rjbu201710003864@rajasthan.in<br>
+                    <strong>Email:</strong> ravivaishnav.literature@gmail.com
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="p-3 border rounded-3 bg-white d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <p class="small text-muted mb-0">
+            Ready to submit your prepared MS Word (<code>.doc</code> / <code>.docx</code>) manuscript to JSSEM?
+        </p>
+        <a href="{% url 'submit_paper' %}" class="btn btn-primary btn-sm fw-semibold">Submit Manuscript</a>
+    </div>
+</div>
+{% endblock %}
