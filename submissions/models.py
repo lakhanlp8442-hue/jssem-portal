@@ -6,9 +6,9 @@ from django.core.exceptions import ValidationError
 
 def validate_manuscript_file(value):
     ext = os.path.splitext(value.name)[1].lower()
-    valid_extensions = ['.pdf', '.doc', '.docx']
+    valid_extensions = ['.doc', '.docx']
     if ext not in valid_extensions:
-        raise ValidationError('Only PDF, DOC, and DOCX files are allowed.')
+        raise ValidationError('Only DOC and DOCX (MS Word) files are allowed.')
     if value.size > 15 * 1024 * 1024:
         raise ValidationError('File size must be under 15 MB.')
 

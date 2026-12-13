@@ -19,7 +19,7 @@ def submit_paper_view(request):
         manuscript_file = request.FILES.get('manuscript_file')
 
         if not manuscript_file:
-            messages.error(request, 'Please upload your manuscript file (PDF/DOC/DOCX).')
+            messages.error(request, 'Please upload your manuscript file (DOC/DOCX).')
             return redirect('submit_paper')
 
         sub = ManuscriptSubmission(

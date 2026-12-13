@@ -22,8 +22,8 @@
                 <label class="form-label fw-semibold small">Subject Track / Discipline <span class="text-danger">*</span></label>
                 <select name="discipline" class="form-select form-select-sm" required>
                     <option value="science">Science (Chemistry, Physics, Maths, Biology, Biotech, Agriculture)</option>
-                    <option value="engineering">Engineering & Technology</option>
-                    <option value="management">Management & Allied Studies</option>
+                    <option value="engineering">Engineering &amp; Technology</option>
+                    <option value="management">Management &amp; Allied Studies</option>
                 </select>
             </div>
 
@@ -43,8 +43,9 @@
             </div>
 
             <div class="mb-3">
-                <label class="form-label fw-semibold small">Upload Manuscript (PDF, DOC, DOCX — Max 15 MB) <span class="text-danger">*</span></label>
-                <input type="file" name="manuscript_file" class="form-control form-control-sm" accept=".pdf,.doc,.docx" required>
+                <label class="form-label fw-semibold small">Upload Manuscript (DOC, DOCX — Max 15 MB) <span class="text-danger">*</span></label>
+                <input type="file" name="manuscript_file" class="form-control form-control-sm" accept=".doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required>
+                <div class="form-text small text-muted">Only MS Word (<code>.doc</code> or <code>.docx</code>) files are accepted.</div>
             </div>
 
             <button type="submit" class="btn btn-primary btn-sm px-4">Submit Manuscript</button>
