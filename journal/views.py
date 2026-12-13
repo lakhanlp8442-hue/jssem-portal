@@ -67,6 +67,10 @@ def editorial_board_view(request):
     return render(request, 'journal/editorial_board.html')
 
 
+def subject_experts_view(request):
+    return render(request, 'journal/subject_experts.html')
+
+
 def editor_policy_view(request):
     return render(request, 'journal/editor_policy.html')
 
