@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Sign In - JSSEM{% endblock %}
+
+{% block content %}
+<div class="panel-box">
+    <div class="panel-heading">Member Sign In</div>
+    <div class="panel-body">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} py-2 small">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label class="form-label fw-semibold small">Login As <span class="text-danger">*</span></label>
+                <select name="role" class="form-select form-select-sm" required>
+                    <option value="author" selected>Author</option>
+                    <option value="reviewer">Reviewer</option>
+                    <option value="editor">Editor / Admin</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold small">Email Address <span class="text-danger">*</span></label>
+                <input type="email" name="email" class="form-control form-control-sm" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold small">Password <span class="text-danger">*</span></label>
+                <input type="password" name="password" class="form-control form-control-sm" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-sm px-4">Sign In</button>
+            <a href="{% url 'register' %}" class="btn btn-link btn-sm">New User? Register Here</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

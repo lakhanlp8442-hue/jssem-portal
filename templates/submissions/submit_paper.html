@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block title %}Submit Manuscript - JSSEM{% endblock %}
+
+{% block content %}
+<div class="panel-box">
+    <div class="panel-heading">Online Manuscript Submission</div>
+    <div class="panel-body">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} py-2 small">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="mb-2">
+                <label class="form-label fw-semibold small">Manuscript Title <span class="text-danger">*</span></label>
+                <input type="text" name="title" class="form-control form-control-sm" required>
+            </div>
+
+            <div class="mb-2">
+                <label class="form-label fw-semibold small">Subject Track / Discipline <span class="text-danger">*</span></label>
+                <select name="discipline" class="form-select form-select-sm" required>
+                    <option value="science">Science (Chemistry, Physics, Maths, Biology, Biotech, Agriculture)</option>
+                    <option value="engineering">Engineering & Technology</option>
+                    <option value="management">Management & Allied Studies</option>
+                </select>
+            </div>
+
+            <div class="mb-2">
+                <label class="form-label fw-semibold small">Co-Authors (if any)</label>
+                <input type="text" name="co_authors" class="form-control form-control-sm" placeholder="e.g., Dr. A. K. Verma, Prof. S. Gupta">
+            </div>
+
+            <div class="mb-2">
+                <label class="form-label fw-semibold small">Abstract <span class="text-danger">*</span></label>
+                <textarea name="abstract" class="form-control form-control-sm" rows="4" required></textarea>
+            </div>
+
+            <div class="mb-2">
+                <label class="form-label fw-semibold small">Keywords <span class="text-danger">*</span></label>
+                <input type="text" name="keywords" class="form-control form-control-sm" placeholder="Separate with commas" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold small">Upload Manuscript (PDF, DOC, DOCX — Max 15 MB) <span class="text-danger">*</span></label>
+                <input type="file" name="manuscript_file" class="form-control form-control-sm" accept=".pdf,.doc,.docx" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-sm px-4">Submit Manuscript</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

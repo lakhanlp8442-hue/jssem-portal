@@ -1,0 +1,1 @@
+web: gunicorn jssem_portal.wsgi:application --log-file -

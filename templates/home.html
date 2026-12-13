@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="editor-banner-card shadow-sm">
+    <div class="row align-items-center g-3">
+        <div class="col-lg-7">
+            <span class="badge bg-primary mb-2">Editor-in-Chief</span>
+            <h4 class="fw-bold mb-1 text-dark">Dr. Naresh Kumar Sharma</h4>
+            <p class="mb-1 fw-semibold text-secondary" style="font-size: 14px;">PhD, MTech, MSc &bull; Assistant Professor</p>
+            <p class="small text-muted mb-0">
+                <i class="bi bi-envelope-fill text-primary me-1"></i> nksharmaiitd@gmail.com &nbsp;&bull;&nbsp;
+                <i class="bi bi-whatsapp text-success me-1"></i> +91-9079224454
+            </p>
+        </div>
+        <div class="col-lg-5 text-lg-end">
+            <div class="d-flex flex-wrap justify-content-lg-end gap-2">
+                <a href="https://wa.me/919079224454?text=Respected%20Dr.%20Naresh%20Kumar%20Sharma%20(Editor-in-Chief%2C%20JSSEM)%2C%20I%20would%20like%20to%20connect%20regarding%20the%20journal." target="_blank" class="btn btn-success btn-sm px-3 py-2 fw-semibold" style="background-color: #25D366; border: none; border-radius: 8px;">
+                    <i class="bi bi-whatsapp me-1"></i> WhatsApp Chief Editor
+                </a>
+                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=nksharmaiitd@gmail.com&su=JSSEM%20Journal%20Inquiry&body=Respected%20Dr.%20Naresh%20Kumar%20Sharma%2C%0A%0A" target="_blank" class="btn btn-outline-primary btn-sm px-3 py-2 fw-semibold" style="border-radius: 8px;">
+                    <i class="bi bi-envelope me-1"></i> Send Email
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-6">
+        <div class="article-type-card d-flex align-items-start gap-3">
+            <div class="type-icon-box">
+                <i class="bi bi-file-earmark-text-fill"></i>
+            </div>
+            <div>
+                <h5 class="fw-bold mb-1" style="font-size: 16.5px;">Original Research Articles</h5>
+                <p class="text-muted mb-0" style="font-size: 14px;">Full-length, novel experimental, computational, analytical or theoretical studies.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="article-type-card d-flex align-items-start gap-3">
+            <div class="type-icon-box">
+                <i class="bi bi-journals"></i>
+            </div>
+            <div>
+                <h5 class="fw-bold mb-1" style="font-size: 16.5px;">Review Articles</h5>
+                <p class="text-muted mb-0" style="font-size: 14px;">Critical, comprehensive overviews of recent developments in a clearly defined topic.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="article-type-card d-flex align-items-start gap-3">
+            <div class="type-icon-box">
+                <i class="bi bi-lightning-fill"></i>
+            </div>
+            <div>
+                <h5 class="fw-bold mb-1" style="font-size: 16.5px;">Short Communications</h5>
+                <p class="text-muted mb-0" style="font-size: 14px;">Brief reports of significant new findings that merit rapid publication.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="article-type-card d-flex align-items-start gap-3">
+            <div class="type-icon-box">
+                <i class="bi bi-wrench"></i>
+            </div>
+            <div>
+                <h5 class="fw-bold mb-1" style="font-size: 16.5px;">Case Studies / Technical Notes</h5>
+                <p class="text-muted mb-0" style="font-size: 14px;">Applied work, pilot studies, and practice-oriented reports relevant to industry, policy, or community practice.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="content-card">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+        <div>
+            <h5 class="fw-bold mb-1">Latest Monthly Issue {% if current_issue %}— {{ current_issue }}{% endif %}</h5>
+            <p class="text-muted small mb-0">Open-Access Multidisciplinary Research in Science, Engineering, and Management (APC: NIL)</p>
+        </div>
+        <a href="{% url 'submit_paper' %}" class="btn btn-primary btn-sm px-3 mt-2 mt-sm-0">Submit Manuscript</a>
+    </div>
+
+    {% for article in articles %}
+        <div class="border-top pt-3 mt-3">
+            <h6 class="fw-bold mb-1">
+                <a href="{% url 'article_detail' article.pk %}" class="text-primary text-decoration-none">{{ article.title }}</a>
+            </h6>
+            <p class="small text-muted mb-1"><strong>Authors:</strong> {{ article.authors }}</p>
+            {% if article.doi %}
+                <p class="small mb-2"><strong>DOI:</strong> <a href="https://doi.org/{{ article.doi }}" target="_blank">{{ article.doi }}</a></p>
+            {% endif %}
+            <div class="d-flex gap-2">
+                <a href="{% url 'article_detail' article.pk %}" class="btn btn-outline-secondary btn-sm py-0 px-3">View Abstract</a>
+                <a href="{{ article.pdf_file.url }}" target="_blank" class="btn btn-outline-primary btn-sm py-0 px-3">Download PDF</a>
+            </div>
+        </div>
+    {% empty %}
+        <p class="text-muted small mb-0 border-top pt-3">Inaugural monthly issue articles will appear here once published by the Editorial Board.</p>
+    {% endfor %}
+</div>
+{% endblock %}

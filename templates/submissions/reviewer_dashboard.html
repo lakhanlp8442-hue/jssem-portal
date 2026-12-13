@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Reviewer Dashboard - JSSEM{% endblock %}
+
+{% block content %}
+<div class="panel-box">
+    <div class="panel-heading">Reviewer Portal — JSSEM</div>
+    <div class="panel-body">
+        <p class="small mb-2">Welcome, <strong>{{ user.get_full_name|default:user.username }}</strong>. Thank you for serving on the JSSEM Peer Review Panel.</p>
+        <div class="alert alert-info small mb-0">
+            <strong>Current Review Mode:</strong> Manuscripts assigned for blind peer review are shared directly via official WhatsApp communication from the Editorial Office (Dr. Naresh Kumar Sharma).
+        </div>
+    </div>
+</div>
+{% endblock %}

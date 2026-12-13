@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% block title %}Author Dashboard - JSSEM{% endblock %}
+
+{% block content %}
+<div class="content-card">
+    <div class="d-flex flex-wrap justify-content-between align-items-center border-bottom pb-3 mb-3 gap-2">
+        <div>
+            <h5 class="fw-bold mb-1">Welcome, {{ user.get_full_name|default:user.username }}</h5>
+            <p class="small text-muted mb-0">Author Dashboard &bull; {{ user.email }}</p>
+        </div>
+        <a href="{% url 'submit_paper' %}" class="btn btn-primary btn-sm px-3 fw-semibold">+ Submit New Manuscript</a>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} py-2 small">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-sm small align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>ID</th>
+                    <th>Title & Submitted Date</th>
+                    <th>Status</th>
+                    <th>Editor Remarks & Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for sub in submissions %}
+                <tr>
+                    <td><strong>#{{ sub.id }}</strong></td>
+                    <td>
+                        <strong>{{ sub.title }}</strong><br>
+                        <span class="text-muted">{{ sub.submitted_at|date:"d M Y" }}</span>
+                    </td>
+                    <td><span class="badge bg-info text-dark">{{ sub.get_status_display }}</span></td>
+                    <td>
+                        <p class="mb-1">{{ sub.editor_remarks|default:"Under editorial processing" }}</p>
+                        {% if sub.status == 'revision_required' %}
+                            <form method="POST" enctype="multipart/form-data" class="mt-2 pt-2 border-top">
+                                {% csrf_token %}
+                                <input type="hidden" name="submission_id" value="{{ sub.id }}">
+                                <label class="form-label fw-semibold text-danger mb-1">Upload Revised Paper:</label>
+                                <div class="d-flex gap-1">
+                                    <input type="file" name="revised_file" class="form-control form-control-sm" accept=".pdf,.doc,.docx" required>
+                                    <button type="submit" class="btn btn-warning btn-sm fw-semibold">Upload</button>
+                                </div>
+                            </form>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4" class="text-center text-muted py-3">You have not submitted any manuscripts yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

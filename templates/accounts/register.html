@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block title %}Register - JSSEM{% endblock %}
+
+{% block content %}
+<div class="panel-box">
+    <div class="panel-heading">Author / Reviewer Registration</div>
+    <div class="panel-body">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} py-2 small">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label class="form-label fw-semibold small">Register As <span class="text-danger">*</span></label>
+                <select name="role" class="form-select form-select-sm" required>
+                    <option value="author" selected>Author (Submit Research Papers)</option>
+                    <option value="reviewer">Reviewer (Peer Review Expert)</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold small">Full Name <span class="text-danger">*</span></label>
+                <input type="text" name="full_name" class="form-control form-control-sm" placeholder="Dr. / Prof. / Mr. / Ms." required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold small">Email Address <span class="text-danger">*</span></label>
+                <input type="email" name="email" class="form-control form-control-sm" placeholder="researcher@university.edu" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold small">WhatsApp / Mobile Number</label>
+                <input type="text" name="whatsapp_number" class="form-control form-control-sm" placeholder="+91 9876543210">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold small">University / Institution Affiliation <span class="text-danger">*</span></label>
+                <input type="text" name="affiliation" class="form-control form-control-sm" placeholder="Department, University / College Name" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold small">Password <span class="text-danger">*</span></label>
+                <input type="password" name="password" class="form-control form-control-sm" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-sm px-4">Create Account</button>
+            <a href="{% url 'login' %}" class="btn btn-link btn-sm">Already registered? Sign In</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

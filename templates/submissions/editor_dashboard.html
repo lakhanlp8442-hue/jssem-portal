@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% block title %}Editor Dashboard - JSSEM{% endblock %}
+
+{% block content %}
+<div class="content-card">
+    <div class="d-flex flex-wrap justify-content-between align-items-center border-bottom pb-3 mb-3 gap-2">
+        <div>
+            <h5 class="fw-bold mb-1">Welcome, {{ user.get_full_name|default:user.username }}</h5>
+            <p class="small text-muted mb-0">Editorial Control Desk &bull; Manual Review, WhatsApp Assignment & One-Click Publishing</p>
+        </div>
+        <span class="badge bg-primary px-3 py-2">Editor / Admin</span>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} py-2 small">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-sm align-middle small">
+            <thead class="table-light">
+                <tr>
+                    <th>ID & Date</th>
+                    <th>Paper Title & Author</th>
+                    <th>File & WhatsApp</th>
+                    <th>Manual Expert, DOI & Publish Control</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for sub in submissions %}
+                <tr>
+                    <td>
+                        <strong>#{{ sub.id }}</strong><br>
+                        <span class="text-muted">{{ sub.submitted_at|date:"d M Y" }}</span>
+                    </td>
+                    <td>
+                        <strong>{{ sub.title }}</strong><br>
+                        <span class="text-muted">Author: {{ sub.author.get_full_name|default:sub.author.username }}</span><br>
+                        <span class="badge bg-secondary">{{ sub.get_discipline_display }}</span>
+                        {% if sub.published_record and not sub.published_record.is_deleted %}
+                            <span class="badge bg-success">Live on Site</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <a href="{{ sub.manuscript_file.url }}" target="_blank" class="btn btn-outline-primary btn-sm mb-1 w-100">
+                            Download Paper
+                        </a>
+                        <a href="https://wa.me/?text={{ 'JSSEM Review Request - Paper #'|add:sub.id|stringformat:'s'|urlencode }}%20{{ sub.title|urlencode }}" target="_blank" class="btn btn-success btn-sm w-100">
+                            Share on WhatsApp
+                        </a>
+                    </td>
+                    <td>
+                        <form method="POST">
+                            {% csrf_token %}
+                            <input type="hidden" name="submission_id" value="{{ sub.id }}">
+                            <select name="status" class="form-select form-select-sm mb-1">
+                                {% for code, label in sub.STATUS_CHOICES %}
+                                    <option value="{{ code }}" {% if sub.status == code %}selected{% endif %}>{{ label }}</option>
+                                {% endfor %}
+                            </select>
+                            <input type="text" name="doi" value="{{ sub.published_record.doi|default:'' }}" class="form-control form-control-sm mb-1" placeholder="DOI (optional, e.g. 10.5281/zenodo.12345)">
+                            <input type="text" name="assigned_expert_note" value="{{ sub.assigned_expert_note }}" class="form-control form-control-sm mb-1" placeholder="Expert Name / WhatsApp Note">
+                            <input type="text" name="editor_remarks" value="{{ sub.editor_remarks }}" class="form-control form-control-sm mb-1" placeholder="Remarks for Author">
+                            <button type="submit" class="btn btn-dark btn-sm w-100">Save / Publish</button>
+                        </form>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4" class="text-center text-muted py-3">No manuscripts submitted yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
