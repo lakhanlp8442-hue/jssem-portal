@@ -1,17 +1,10 @@
 {% extends 'base.html' %}
-{% block title %}Editorial Board - JSSEM{% endblock %}
+{% block title %}Editorial Board &amp; Subject Experts - JSSEM{% endblock %}
 
 {% block content %}
 <div class="content-card">
-    <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
-        <div>
-            <h4 class="fw-bold mb-1">Editorial Board</h4>
-            <p class="text-muted small mb-0">Journal of Sustainable Science, Engineering and Management (JSSEM)</p>
-        </div>
-        <a href="{% url 'journal:subject_experts' %}" class="btn btn-outline-primary btn-sm fw-semibold">
-            View Subject Expert Board &rarr;
-        </a>
-    </div>
+    <h4 class="fw-bold mb-1">Editorial Board</h4>
+    <p class="text-muted small mb-4">Journal of Sustainable Science, Engineering and Management (JSSEM)</p>
 
     <div class="p-3 bg-light rounded-3 border border-primary mb-4">
         <span class="badge bg-primary mb-2">Editor-in-Chief</span>
@@ -108,6 +101,148 @@
         </div>
     </div>
 
+    <hr class="my-4">
+
+    <h4 class="fw-bold mb-1">Subject Expert Board</h4>
+    <p class="text-muted small mb-3">Domain Specialists &amp; Peer-Review Panel</p>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-6">
+            <div class="p-3 border rounded-3 h-100">
+                <span class="badge bg-info text-dark mb-1">Subject Expert &bull; Physics</span>
+                <h6 class="fw-bold mb-1 text-dark">Mr. Shayar Hussain</h6>
+                <p class="small text-secondary mb-1">Lecturer &bull; MSc (Physics)</p>
+                <p class="small text-muted mb-0">Govt. Polytechnic College, Bundi, Rajasthan</p>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="p-3 border rounded-3 h-100">
+                <span class="badge bg-info text-dark mb-1">Subject Expert &bull; Medical &amp; Nursing</span>
+                <h6 class="fw-bold mb-1 text-dark">Mrs. Aruna Vaishnav</h6>
+                <p class="small text-secondary mb-1">Incharge, Medical Department &bull; Master in Nursing</p>
+                <p class="small text-muted mb-0">Bundi, Rajasthan</p>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="p-3 border rounded-3 h-100">
+                <span class="badge bg-info text-dark mb-1">Subject Expert &bull; Biochemistry</span>
+                <h6 class="fw-bold mb-1 text-dark">Dr. Jatin Phogat</h6>
+                <p class="small text-secondary mb-1">Research Associate &bull; MSc, Ph.D. (Biochemistry)</p>
+                <p class="small text-muted mb-1">Department of Biochemistry, MD University Rohtak, Haryana, India</p>
+                <p class="small text-muted mb-0">
+                    <strong>Email:</strong> jatinphogat@yahoo.in<br>
+                    <strong>ORCID:</strong> <a href="https://orcid.org/0000-0002-4684-0545" target="_blank" class="text-decoration-none">0000-0002-4684-0545</a>
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="p-3 border rounded-3 h-100">
+                <span class="badge bg-info text-dark mb-1">Subject Expert &bull; Chemistry</span>
+                <h6 class="fw-bold mb-1 text-dark">Dr. Vaseem Akhtar</h6>
+                <p class="small text-secondary mb-1">Ph.D., MSc (Chemistry)</p>
+                <p class="small text-muted mb-0">
+                    <strong>Email:</strong> vaseemaktar969@gmail.com<br>
+                    <strong>ORCID:</strong> <a href="https://orcid.org/0009-0005-9469-1600" target="_blank" class="text-decoration-none">0009-0005-9469-1600</a>
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="p-3 border rounded-3 h-100">
+                <span class="badge bg-info text-dark mb-1">Subject Expert &bull; Chemical Engineering</span>
+                <h6 class="fw-bold mb-1 text-dark">Yubaraj Chakraborty</h6>
+                <p class="small text-secondary mb-1">Research Fellow (RF) &bull; PhD in Chemical Engineering (Ongoing)</p>
+                <p class="small text-muted mb-1">BITS Pilani</p>
+                <p class="small text-muted mb-0"><strong>Email:</strong> contactyubaraj@gmail.com</p>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="p-3 border rounded-3 h-100">
+                <span class="badge bg-info text-dark mb-1">Subject Expert &bull; Civil Engineering</span>
+                <h6 class="fw-bold mb-1 text-dark">Dr. Prathmesh Vilas Patil</h6>
+                <p class="small text-secondary mb-1">Associate Professor &bull; PhD in Civil Engineering</p>
+                <p class="small text-muted mb-1">Civil Engineering Department, Atma Malik Institute of Technology &amp; Research, Shahapur (University of Mumbai), Maharashtra, India</p>
+                <p class="small text-muted mb-0">
+                    <strong>Email:</strong> prathmeshpatil19@gmail.com<br>
+                    <strong>Scopus Author ID:</strong> 60767561400<br>
+                    <strong>ORCID:</strong> <a href="https://orcid.org/0000-0003-4942-7470" target="_blank" class="text-decoration-none">0000-0003-4942-7470</a>
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="p-3 border rounded-3 h-100">
+                <span class="badge bg-info text-dark mb-1">Subject Expert &bull; Civil Engineering</span>
+                <h6 class="fw-bold mb-1 text-dark">Shailendra Singh</h6>
+                <p class="small text-secondary mb-1">Lecturer &bull; M.Tech. (Civil Engineering)</p>
+                <p class="small text-muted mb-1">Govt. Polytechnic College, Kota, Rajasthan</p>
+                <p class="small text-muted mb-0"><strong>Email:</strong> shailmnit2012@gmail.com</p>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="p-3 border rounded-3 h-100">
+                <span class="badge bg-info text-dark mb-1">Subject Expert &bull; Law</span>
+                <h6 class="fw-bold mb-1 text-dark">Dr. Pranjal Mishra</h6>
+                <p class="small text-secondary mb-1">Assistant Professor &bull; SET, NET, PhD</p>
+                <p class="small text-muted mb-1">Government Law College, Bundi, Rajasthan, Bharat</p>
+                <p class="small text-muted mb-0">
+                    <strong>Email:</strong> mishra.pranjal96@gmail.com<br>
+                    <strong>ORCID:</strong> <a href="https://orcid.org/0009-0007-1905-3443" target="_blank" class="text-decoration-none">0009-0007-1905-3443</a>
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="p-3 border rounded-3 h-100">
+                <span class="badge bg-info text-dark mb-1">Subject Expert &bull; Sanskrit</span>
+                <h6 class="fw-bold mb-1 text-dark">Dr. Hemraj Saini</h6>
+                <p class="small text-secondary mb-1">Assistant Professor (Sanskrit) &bull; PhD, NET JRF</p>
+                <p class="small text-muted mb-1">Govt. Arts College, Kota, Rajasthan</p>
+                <p class="small text-muted mb-0"><strong>Email:</strong> principalgcartskota@gmail.com</p>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="p-3 border rounded-3 h-100">
+                <span class="badge bg-info text-dark mb-1">Subject Expert &bull; Hindi Language</span>
+                <h6 class="fw-bold mb-1 text-dark">Dr. Ravi Garg</h6>
+                <p class="small text-secondary mb-1">Expert in Hindi Language &bull; PhD, MA Hindi, NET JRF</p>
+                <p class="small text-muted mb-1">Delhi University</p>
+                <p class="small text-muted mb-0"><strong>Email:</strong> rvigrg24@gmail.com</p>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="p-3 border rounded-3 h-100">
+                <span class="badge bg-info text-dark mb-1">Subject Expert</span>
+                <h6 class="fw-bold mb-1 text-dark">Dr. J. Janani</h6>
+                <p class="small text-secondary mb-1">Assistant Professor &bull; Ph.D.</p>
+                <p class="small text-muted mb-1">Padmavani Arts and Science College for Women (Autonomous), Salem-11, Tamil Nadu, India</p>
+                <p class="small text-muted mb-0">
+                    <strong>Email:</strong> jananiphd2022@gmail.com<br>
+                    <strong>ORCID:</strong> <a href="https://orcid.org/0009-0000-9423-0533" target="_blank" class="text-decoration-none">0009-0000-9423-0533</a>
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="p-3 border rounded-3 h-100">
+                <span class="badge bg-info text-dark mb-1">Subject Expert &bull; Agriculture</span>
+                <h6 class="fw-bold mb-1 text-dark">Dr. Hanuman Singh</h6>
+                <p class="small text-secondary mb-1">Assistant Professor &bull; Ph.D.</p>
+                <p class="small text-muted mb-1">Agriculture University, Kota, Rajasthan, India</p>
+                <p class="small text-muted mb-0"><strong>Email:</strong> rathore.hanuman99@gmail.com</p>
+            </div>
+        </div>
+    </div>
+
+    <hr class="my-4">
+
     <h6 class="fw-bold text-primary mb-2">Technical &amp; Computer Expert</h6>
     <div class="row g-3 mb-4">
         <div class="col-md-6">
@@ -121,9 +256,9 @@
     </div>
 
     <div class="p-3 border rounded-3 bg-white">
-        <h6 class="fw-bold mb-1">Join the Editorial Board</h6>
+        <h6 class="fw-bold mb-1">Join the Editorial &amp; Subject Expert Board</h6>
         <p class="small text-muted mb-0">
-            Qualified academicians and researchers holding official institutional appointments in Science, Engineering &amp; Technology, Law, Humanities, Agriculture, and Management interested in joining the Editorial Board may contact the Editor-in-Chief at <strong>rjbu201422015021@rajasthan.in</strong> or <strong>nksharmaiitd@gmail.com</strong>.
+            Qualified academicians and researchers in Science, Engineering &amp; Technology, Law, Humanities, Agriculture, and Management interested in joining the Editorial or Subject Expert Board may contact the Editor-in-Chief at <strong>rjbu201422015021@rajasthan.in</strong> or <strong>nksharmaiitd@gmail.com</strong>.
         </p>
     </div>
 </div>
