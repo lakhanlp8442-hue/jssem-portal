@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% block title %}Editor Dashboard - JSSEM{% endblock %}
+{% block title %}Editor Dashboard - IJSSEM{% endblock %}
 
 {% block content %}
 <div class="content-card">
@@ -46,7 +46,7 @@
                         <a href="{{ sub.manuscript_file.url }}" target="_blank" class="btn btn-outline-primary btn-sm mb-1 w-100">
                             Download Paper
                         </a>
-                        <a href="https://wa.me/?text={{ 'JSSEM Review Request - Paper #'|add:sub.id|stringformat:'s'|urlencode }}%20{{ sub.title|urlencode }}" target="_blank" class="btn btn-success btn-sm w-100">
+                        <a href="https://wa.me/?text={{ 'IJSSEM Review Request - Paper #'|add:sub.id|stringformat:'s'|urlencode }}%20{{ sub.title|urlencode }}" target="_blank" class="btn btn-success btn-sm w-100">
                             Share on WhatsApp
                         </a>
                     </td>

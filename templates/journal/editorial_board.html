@@ -1,13 +1,13 @@
 {% extends 'base.html' %}
 {% load static %}
-{% block title %}Editorial Board - JSSEM{% endblock %}
+{% block title %}Editorial Board - IJSSEM{% endblock %}
 
 {% block content %}
 <div class="content-card">
     <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
         <div>
             <h4 class="fw-bold mb-1">Editorial Board</h4>
-            <p class="text-muted small mb-0">Journal of Sustainable Science, Engineering and Management (JSSEM)</p>
+            <p class="text-muted small mb-0">International Journal of Sustainable Science, Engineering and Management (IJSSEM)</p>
         </div>
         <div class="d-flex flex-wrap gap-2">
             <a href="{% url 'subject_experts' %}" class="btn btn-outline-primary btn-sm fw-semibold">
@@ -53,11 +53,16 @@
     <div class="row g-3 mb-4">
         <div class="col-md-6">
             <div class="p-3 border rounded-3 h-100">
-                <span class="badge bg-secondary mb-2">Co-Editor</span>
-                <h6 class="fw-bold mb-1 text-dark">Mrs. Antima Vaishnav</h6>
-                <p class="small fw-semibold text-secondary mb-1">Co-Editor</p>
-                <p class="small text-secondary mb-1">MLIS, BTech (Electrical Engineering), NET &amp; SET</p>
-                <p class="small text-muted mb-0"><strong>Email:</strong> antimalibrarian@gmail.com</p>
+                <div class="d-flex flex-column flex-sm-row align-items-sm-center gap-3">
+                    <img src="{% static 'images/antima_vaishnav.png' %}" alt="Mrs. Antima Vaishnav" class="rounded-3 border shadow-sm" style="width: 95px; height: 112px; object-fit: cover; object-position: top; flex-shrink: 0;">
+                    <div>
+                        <span class="badge bg-secondary mb-2">Co-Editor</span>
+                        <h6 class="fw-bold mb-1 text-dark">Mrs. Antima Vaishnav</h6>
+                        <p class="small fw-semibold text-secondary mb-1">Co-Editor</p>
+                        <p class="small text-secondary mb-1">MLIS, BTech (Electrical Engineering), NET &amp; SET</p>
+                        <p class="small text-muted mb-0"><strong>Email:</strong> antimalibrarian@gmail.com</p>
+                    </div>
+                </div>
             </div>
         </div>
 
