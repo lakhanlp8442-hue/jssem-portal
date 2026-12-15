@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load static %}
 {% block title %}Editorial Board - JSSEM{% endblock %}
 
 {% block content %}
@@ -19,13 +20,18 @@
     </div>
 
     <div class="p-3 bg-light rounded-3 border border-primary mb-4">
-        <span class="badge bg-primary mb-2">Editor-in-Chief</span>
-        <h5 class="fw-bold mb-1 text-dark">Dr. Naresh Kumar Sharma</h5>
-        <p class="small fw-semibold text-secondary mb-1">Assistant Professor</p>
-        <p class="small text-secondary mb-1">PhD, MTech, MSc</p>
-        <p class="small text-muted mb-1"><strong>Official Email:</strong> rjbu201422015021@rajasthan.in</p>
-        <p class="small text-muted mb-1"><strong>Email:</strong> nksharmaiitd@gmail.com</p>
-        <p class="small text-muted mb-0"><strong>WhatsApp Desk:</strong> +91-9079224454</p>
+        <div class="d-flex flex-column flex-sm-row align-items-sm-center gap-3">
+            <img src="{% static 'images/naresh_sharma.png' %}" alt="Dr. Naresh Kumar Sharma" class="rounded-3 border border-primary shadow-sm" style="width: 115px; height: 135px; object-fit: cover; object-position: top; flex-shrink: 0;">
+            <div>
+                <span class="badge bg-primary mb-2">Editor-in-Chief</span>
+                <h5 class="fw-bold mb-1 text-dark">Dr. Naresh Kumar Sharma</h5>
+                <p class="small fw-semibold text-secondary mb-1">Assistant Professor</p>
+                <p class="small text-secondary mb-1">PhD, MTech</p>
+                <p class="small text-muted mb-1"><strong>Official Email:</strong> rjbu201422015021@rajasthan.in</p>
+                <p class="small text-muted mb-1"><strong>Email:</strong> nksharmaiitd@gmail.com</p>
+                <p class="small text-muted mb-0"><strong>WhatsApp Desk:</strong> +91-9079224454</p>
+            </div>
+        </div>
     </div>
 
     <h6 class="fw-bold text-primary mb-2">Managing Director</h6>
@@ -132,6 +138,58 @@
                 <p class="small text-muted mb-1">Agriculture University, Kota, Rajasthan, India</p>
                 <p class="small text-muted mb-1"><strong>Official Email:</strong> hanuman@aukota.org</p>
                 <p class="small text-muted mb-0"><strong>Email:</strong> rathore.hanuman99@gmail.com</p>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="p-3 border rounded-3 h-100">
+                <span class="badge bg-primary mb-2">Editorial Board Member &bull; Civil Engineering</span>
+                <h6 class="fw-bold mb-1 text-dark">Dr. Prathmesh Vilas Patil</h6>
+                <p class="small fw-semibold text-secondary mb-1">Associate Professor</p>
+                <p class="small text-secondary mb-1">PhD in Civil Engineering</p>
+                <p class="small text-muted mb-1">Civil Engineering Department, Atma Malik Institute of Technology &amp; Research, Shahapur (University of Mumbai), Maharashtra, India</p>
+                <p class="small text-muted mb-1"><strong>Official Email:</strong> prathmesh.patil@atmamalikdhyanpeeth.com</p>
+                <p class="small text-muted mb-1"><strong>Email:</strong> prathmeshpatil19@gmail.com</p>
+                <p class="small text-muted mb-1"><strong>Scopus Author ID:</strong> 60767561400</p>
+                <p class="small text-muted mb-0"><strong>ORCID iD:</strong> <a href="https://orcid.org/0000-0003-4942-7470" target="_blank" class="text-decoration-none">0000-0003-4942-7470</a></p>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="p-3 border rounded-3 h-100">
+                <span class="badge bg-primary mb-2">Editorial Board Member</span>
+                <h6 class="fw-bold mb-1 text-dark">Anil D</h6>
+                <p class="small fw-semibold text-secondary mb-1">Assistant Professor</p>
+                <p class="small text-secondary mb-1">PhD</p>
+                <p class="small text-muted mb-1">Dayananda Sagar College of Engineering, Bangalore, Karnataka, India</p>
+                <p class="small text-muted mb-1"><strong>Official Email:</strong> anil-csbs@dayanandasagar.edu</p>
+                <p class="small text-muted mb-1"><strong>Scopus Author ID:</strong> 57205064579</p>
+                <p class="small text-muted mb-0"><strong>ORCID iD:</strong> <a href="https://orcid.org/0000-0002-7626-0795" target="_blank" class="text-decoration-none">0000-0002-7626-0795</a></p>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="p-3 border rounded-3 h-100">
+                <span class="badge bg-primary mb-2">Editorial Board Member</span>
+                <h6 class="fw-bold mb-1 text-dark">Dr. Joyshree Barman</h6>
+                <p class="small fw-semibold text-secondary mb-1">Assistant Professor</p>
+                <p class="small text-secondary mb-1">PhD</p>
+                <p class="small text-muted mb-1">Dibrugarh University of Engineering and Technology, Dibrugarh University, Assam, India</p>
+                <p class="small text-muted mb-1"><strong>Official Email:</strong> rs_joyshreebarman@dibru.ac.in</p>
+                <p class="small text-muted mb-1"><strong>Scopus Author ID:</strong> 0000-0002-5230-2436</p>
+                <p class="small text-muted mb-0"><strong>ORCID iD:</strong> <a href="https://orcid.org/0000-0002-5230-2436" target="_blank" class="text-decoration-none">0000-0002-5230-2436</a></p>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="p-3 border rounded-3 h-100">
+                <span class="badge bg-primary mb-2">Editorial Board Member</span>
+                <h6 class="fw-bold mb-1 text-dark">Dr. Akshay Narayan Pareek</h6>
+                <p class="small fw-semibold text-secondary mb-1">Assistant Professor</p>
+                <p class="small text-secondary mb-1">PhD, MA</p>
+                <p class="small text-muted mb-1">SRKP Govt. PG College, Kishangarh, Rajasthan</p>
+                <p class="small text-muted mb-1"><strong>Official Email:</strong> Rjbu201810033059@rajasthan.in</p>
+                <p class="small text-muted mb-0"><strong>Email:</strong> akshaynarayanpareek@gmail.com</p>
             </div>
         </div>
     </div>

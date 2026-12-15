@@ -14,6 +14,7 @@
         .journal-subtitle { font-size: 11.5px; color: #64748b; margin: 2px 0 0 0; }
         .top-nav-links .nav-link { color: #334155 !important; font-size: 13.5px; font-weight: 500; padding: 6px 10px !important; border-radius: 6px; transition: 0.15s; }
         .top-nav-links .nav-link:hover { color: #1d4ed8 !important; background-color: #eff6ff; }
+        .top-nav-links .nav-link.active { color: #1e40af !important; background-color: #dbeafe; font-weight: 700; border-bottom: 2px solid #1e40af; }
         .btn-flyer { background-color: #f59e0b; color: #ffffff !important; font-weight: 600; font-size: 13px; border-radius: 8px; padding: 7px 14px; display: inline-flex; align-items: center; gap: 6px; border: none; }
         .btn-flyer:hover { background-color: #d97706; }
         .btn-register { background-color: #1e40af; color: #ffffff !important; font-weight: 600; font-size: 13.5px; border-radius: 8px; padding: 7px 16px; border: none; text-decoration: none; display: inline-block; }
@@ -51,15 +52,33 @@
 
         <div class="collapse navbar-collapse" id="jssemNavbar">
             <ul class="navbar-nav ms-auto align-items-xl-center top-nav-links gap-1 mt-2 mt-xl-0">
-                <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Home</a></li>
-                <li class="nav-item"><a class="nav-link" href="{% url 'about' %}">About</a></li>
-                <li class="nav-item"><a class="nav-link" href="{% url 'articles' %}">Articles</a></li>
-                <li class="nav-item"><a class="nav-link" href="{% url 'archive' %}">Archive</a></li>
-                <li class="nav-item"><a class="nav-link" href="{% url 'editorial_board' %}">Editorial Board</a></li>
-                <li class="nav-item"><a class="nav-link" href="{% url 'subject_experts' %}">Subject Experts</a></li>
-                <li class="nav-item"><a class="nav-link" href="{% url 'english_editing' %}">English Editing</a></li>
-                <li class="nav-item"><a class="nav-link" href="{% url 'editor_policy' %}">Editor Policy</a></li>
-                <li class="nav-item"><a class="nav-link" href="{% url 'guidelines' %}">Guidelines</a></li>
+                <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}" href="{% url 'home' %}">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}" href="{% url 'about' %}">About</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.url_name == 'articles' or request.resolver_match.url_name == 'article_detail' %}active{% endif %}" href="{% url 'articles' %}">Articles</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.url_name == 'archive' %}active{% endif %}" href="{% url 'archive' %}">Archive</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.url_name == 'editorial_board' %}active{% endif %}" href="{% url 'editorial_board' %}">Editorial Board</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.url_name == 'subject_experts' %}active{% endif %}" href="{% url 'subject_experts' %}">Subject Experts</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.url_name == 'english_editing' %}active{% endif %}" href="{% url 'english_editing' %}">English Editing</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.url_name == 'editor_policy' %}active{% endif %}" href="{% url 'editor_policy' %}">Editor Policy</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.url_name == 'guidelines' %}active{% endif %}" href="{% url 'guidelines' %}">Guidelines</a>
+                </li>
 
                 <li class="nav-item my-1 my-xl-0 ms-xl-1">
                     <button type="button" class="btn-flyer" data-bs-toggle="modal" data-bs-target="#flyerModal">
@@ -69,7 +88,7 @@
 
                 {% if user.is_authenticated %}
                     <li class="nav-item my-1 my-xl-0 ms-xl-1">
-                        <a class="nav-link user-pill" href="{% url 'dashboard' %}">
+                        <a class="nav-link user-pill {% if request.resolver_match.url_name == 'dashboard' or request.resolver_match.url_name == 'author_dashboard' or request.resolver_match.url_name == 'editor_dashboard' or request.resolver_match.url_name == 'reviewer_dashboard' %}active{% endif %}" href="{% url 'dashboard' %}">
                             <i class="bi bi-person-circle"></i>
                             {{ user.get_full_name|default:user.username }}
                             {% if user.profile %}
@@ -79,7 +98,9 @@
                     </li>
                     <li class="nav-item"><a class="nav-link text-danger fw-semibold" href="{% url 'logout' %}">Logout</a></li>
                 {% else %}
-                    <li class="nav-item"><a class="nav-link" href="{% url 'login' %}">Sign In</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.url_name == 'login' %}active{% endif %}" href="{% url 'login' %}">Sign In</a>
+                    </li>
                     <li class="nav-item mt-1 mt-xl-0 ms-xl-1">
                         <a href="{% url 'register' %}" class="btn-register">Register</a>
                     </li>
@@ -103,7 +124,7 @@
             <div class="modal-body">
                 <h6 class="fw-bold text-dark">Journal of Sustainable Science, Engineering and Management (JSSEM)</h6>
                 <ul class="small text-muted mb-3">
-                    <li><strong>Editor-in-Chief:</strong> Dr. Naresh Kumar Sharma (PhD, MTech, MSc — Assistant Professor)</li>
+                    <li><strong>Editor-in-Chief:</strong> Dr. Naresh Kumar Sharma (PhD, MTech &mdash; Assistant Professor)</li>
                     <li><strong>Contact Email:</strong> nksharmaiitd@gmail.com</li>
                     <li><strong>WhatsApp Desk:</strong> +91-9079224454</li>
                     <li><strong>Frequency:</strong> Monthly (12 Issues per Year)</li>

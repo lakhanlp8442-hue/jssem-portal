@@ -1,16 +1,25 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block content %}
 <div class="editor-banner-card shadow-sm">
     <div class="row align-items-center g-3">
         <div class="col-lg-7">
-            <span class="badge bg-primary mb-2">Editor-in-Chief</span>
-            <h4 class="fw-bold mb-1 text-dark">Dr. Naresh Kumar Sharma</h4>
-            <p class="mb-1 fw-semibold text-secondary" style="font-size: 14px;">PhD, MTech, MSc &bull; Assistant Professor</p>
-            <p class="small text-muted mb-0">
-                <i class="bi bi-envelope-fill text-primary me-1"></i> nksharmaiitd@gmail.com &nbsp;&bull;&nbsp;
-                <i class="bi bi-whatsapp text-success me-1"></i> +91-9079224454
-            </p>
+            <div class="d-flex flex-column flex-sm-row align-items-sm-center gap-3">
+                <img src="{% static 'images/naresh_sharma.png' %}" alt="Dr. Naresh Kumar Sharma" class="rounded-3 border border-primary shadow-sm" style="width: 95px; height: 112px; object-fit: cover; object-position: top; flex-shrink: 0;">
+                <div>
+                    <span class="badge bg-primary mb-2">Editor-in-Chief</span>
+                    <h4 class="fw-bold mb-1 text-dark">Dr. Naresh Kumar Sharma</h4>
+                    <p class="mb-1 fw-semibold text-secondary" style="font-size: 14px;">PhD, MTech &bull; Assistant Professor</p>
+                    <p class="small text-muted mb-1">
+                        <i class="bi bi-envelope-check-fill text-primary me-1"></i> rjbu201422015021@rajasthan.in
+                    </p>
+                    <p class="small text-muted mb-0">
+                        <i class="bi bi-envelope-fill text-primary me-1"></i> nksharmaiitd@gmail.com &nbsp;&bull;&nbsp;
+                        <i class="bi bi-whatsapp text-success me-1"></i> +91-9079224454
+                    </p>
+                </div>
+            </div>
         </div>
         <div class="col-lg-5 text-lg-end">
             <div class="d-flex flex-wrap justify-content-lg-end gap-2">
@@ -78,7 +87,7 @@
 <div class="content-card">
     <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
         <div>
-            <h5 class="fw-bold mb-1">Latest Monthly Issue {% if current_issue %}— {{ current_issue }}{% endif %}</h5>
+            <h5 class="fw-bold mb-1">Latest Monthly Issue {% if current_issue %}&mdash; {{ current_issue }}{% endif %}</h5>
             <p class="text-muted small mb-0">Open-Access Multidisciplinary Research in Science, Engineering, and Management (APC: NIL)</p>
         </div>
         <a href="{% url 'submit_paper' %}" class="btn btn-primary btn-sm px-3 mt-2 mt-sm-0">Submit Manuscript</a>
@@ -95,7 +104,7 @@
             {% endif %}
             <div class="d-flex gap-2">
                 <a href="{% url 'article_detail' article.pk %}" class="btn btn-outline-secondary btn-sm py-0 px-3">View Abstract</a>
-                <a href="{{ article.pdf_file.url }}" target="_blank" class="btn btn-outline-primary btn-sm py-0 px-3">Download PDF</a>
+                <a href="{{ article.pdf_file.url }}" target="_blank" class="btn btn-outline-primary btn-sm py-0 px-3">Download File</a>
             </div>
         </div>
     {% empty %}
