@@ -7,6 +7,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <style>
+        html { scroll-behavior: smooth; }
         body { background-color: #f8fafc; font-family: 'Segoe UI', Arial, sans-serif; color: #1e293b; }
         .main-header { background: #ffffff; border-bottom: 1px solid #e2e8f0; padding: 12px 0; }
         .journal-emblem { width: 44px; height: 44px; border-radius: 50%; background: #1e3a8a; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; flex-shrink: 0; }
@@ -15,6 +16,9 @@
         .top-nav-links .nav-link { color: #334155 !important; font-size: 13.5px; font-weight: 500; padding: 6px 10px !important; border-radius: 6px; transition: 0.15s; }
         .top-nav-links .nav-link:hover { color: #1d4ed8 !important; background-color: #eff6ff; }
         .top-nav-links .nav-link.active { color: #1e40af !important; background-color: #dbeafe; font-weight: 700; border-bottom: 2px solid #1e40af; }
+        .dropdown-menu { border-radius: 10px; border: 1px solid #e2e8f0; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08); font-size: 13.5px; }
+        .dropdown-item { padding: 7px 14px; color: #334155; }
+        .dropdown-item:hover { background-color: #eff6ff; color: #1e40af; }
         .btn-flyer { background-color: #f59e0b; color: #ffffff !important; font-weight: 600; font-size: 13px; border-radius: 8px; padding: 7px 14px; display: inline-flex; align-items: center; gap: 6px; border: none; }
         .btn-flyer:hover { background-color: #d97706; }
         .btn-register { background-color: #1e40af; color: #ffffff !important; font-weight: 600; font-size: 13.5px; border-radius: 8px; padding: 7px 16px; border: none; text-decoration: none; display: inline-block; }
@@ -22,12 +26,16 @@
         .user-pill { background-color: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af !important; font-weight: 600; font-size: 13px; border-radius: 8px; padding: 6px 12px !important; display: inline-flex; align-items: center; gap: 6px; }
         .article-type-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 22px; height: 100%; transition: box-shadow 0.2s; }
         .article-type-card:hover { box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06); }
+        .policy-card { background: #ffffff; border: 1px solid #e2e8f0; border-top: 4px solid #1e40af; border-radius: 14px; padding: 20px; height: 100%; display: flex; flex-direction: column; justify-content: space-between; transition: box-shadow 0.2s; }
+        .policy-card:hover { box-shadow: 0 8px 20px rgba(15, 23, 42, 0.07); }
         .type-icon-box { width: 42px; height: 42px; border-radius: 10px; background-color: #2563eb; color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 19px; flex-shrink: 0; }
         .content-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 22px; margin-bottom: 20px; }
         .editor-banner-card { background: #ffffff; border: 1px solid #cbd5e1; border-left: 5px solid #1e40af; border-radius: 14px; padding: 18px 22px; margin-bottom: 22px; }
         .wa-float-btn { position: fixed; bottom: 18px; right: 18px; background-color: #25D366; color: #fff; border-radius: 50px; padding: 10px 16px; font-weight: 600; font-size: 13px; box-shadow: 0 6px 16px rgba(37, 211, 102, 0.35); border: none; z-index: 1050; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
         .wa-float-btn:hover { background-color: #1ebe5d; color: #fff; }
-        footer { background: #ffffff; border-top: 1px solid #e2e8f0; padding: 18px 0; font-size: 13px; color: #64748b; margin-top: 40px; }
+        .site-footer { background: #0f172a; color: #cbd5e1; font-size: 13px; margin-top: 48px; }
+        .site-footer a { color: #93c5fd; text-decoration: none; }
+        .site-footer a:hover { color: #ffffff; text-decoration: underline; }
         @media (max-width: 576px) {
             .journal-title { font-size: 12.5px; }
             .journal-emblem { width: 38px; height: 38px; font-size: 11px; }
@@ -76,8 +84,19 @@
                 <li class="nav-item">
                     <a class="nav-link {% if request.resolver_match.url_name == 'editor_policy' %}active{% endif %}" href="{% url 'editor_policy' %}">Editor Policy</a>
                 </li>
-                <li class="nav-item">
-                    <a class="nav-link {% if request.resolver_match.url_name == 'guidelines' %}active{% endif %}" href="{% url 'guidelines' %}">Guidelines</a>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle {% if request.resolver_match.url_name == 'guidelines' %}active{% endif %}" href="{% url 'guidelines' %}" id="guidelinesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        Guidelines
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="guidelinesDropdown">
+                        <li><a class="dropdown-item" href="{% url 'about' %}">Aims &amp; Scope</a></li>
+                        <li><a class="dropdown-item" href="{% url 'guidelines' %}#author-guidelines">Author Guidelines</a></li>
+                        <li><a class="dropdown-item" href="{% url 'guidelines' %}#publication-ethics">Publication Ethics</a></li>
+                        <li><a class="dropdown-item" href="{% url 'guidelines' %}#peer-review">Peer Review Process</a></li>
+                        <li><a class="dropdown-item" href="{% url 'guidelines' %}#plagiarism">Plagiarism Policy</a></li>
+                        <li><a class="dropdown-item" href="{% url 'guidelines' %}#open-access">Open Access Policy</a></li>
+                        <li><a class="dropdown-item" href="{% url 'guidelines' %}#apc">Publication Charges (APC: NIL)</a></li>
+                    </ul>
                 </li>
 
                 <li class="nav-item my-1 my-xl-0 ms-xl-1">
@@ -118,18 +137,19 @@
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content rounded-4 border-0 shadow">
             <div class="modal-header bg-primary text-white">
-                <h6 class="modal-title fw-bold">JSSEM — Call for Papers Flyer</h6>
+                <h6 class="modal-title fw-bold">JSSEM &mdash; Call for Papers Flyer</h6>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body">
                 <h6 class="fw-bold text-dark">Journal of Sustainable Science, Engineering and Management (JSSEM)</h6>
                 <ul class="small text-muted mb-3">
                     <li><strong>Editor-in-Chief:</strong> Dr. Naresh Kumar Sharma (PhD, MTech &mdash; Assistant Professor)</li>
+                    <li><strong>Official Email:</strong> rjbu201422015021@rajasthan.in</li>
                     <li><strong>Contact Email:</strong> nksharmaiitd@gmail.com</li>
                     <li><strong>WhatsApp Desk:</strong> +91-9079224454</li>
                     <li><strong>Frequency:</strong> Monthly (12 Issues per Year)</li>
                     <li><strong>Publication Charges (APC):</strong> NIL (Free Open-Access Publishing)</li>
-                    <li><strong>Disciplines:</strong> Science, Engineering &amp; Technology, and Management</li>
+                    <li><strong>Disciplines:</strong> Science, Engineering &amp; Technology, Law, Agriculture, and Management</li>
                 </ul>
                 <div class="d-flex gap-2">
                     <a href="{% url 'submit_paper' %}" class="btn btn-primary btn-sm w-100">Submit Manuscript</a>
@@ -163,9 +183,41 @@
     </div>
 </div>
 
-<footer class="text-center">
+<footer class="site-footer pt-4 pb-3">
     <div class="container">
-        <p class="mb-0">&copy; 2026 Journal of Sustainable Science, Engineering and Management (JSSEM). Editor-in-Chief: Dr. Naresh Kumar Sharma &bull; Open Access &bull; APC: NIL.</p>
+        <div class="row g-4 pb-3 border-bottom border-secondary">
+            <div class="col-md-5">
+                <h6 class="text-white fw-bold mb-2">Journal of Sustainable Science, Engineering and Management (JSSEM)</h6>
+                <p class="small text-secondary mb-2">
+                    A monthly, double-blind peer-reviewed, open-access international journal committed to advancing sustainable innovations across Science, Engineering, and Management with zero publication charges (APC: NIL).
+                </p>
+                <span class="badge bg-primary">Open Access &bull; CC BY 4.0</span>
+                <span class="badge bg-success ms-1">APC: NIL</span>
+            </div>
+            <div class="col-md-3">
+                <h6 class="text-white fw-bold mb-2">Quick Links</h6>
+                <ul class="list-unstyled small mb-0 d-flex flex-column gap-1">
+                    <li><a href="{% url 'editorial_board' %}">Editorial Board</a></li>
+                    <li><a href="{% url 'subject_experts' %}">Subject Expert Board</a></li>
+                    <li><a href="{% url 'articles' %}">Published Articles</a></li>
+                    <li><a href="{% url 'archive' %}">Monthly Archive</a></li>
+                    <li><a href="{% url 'submit_paper' %}">Submit Manuscript</a></li>
+                    <li><a href="{% url 'guidelines' %}">Author &amp; Ethics Guidelines</a></li>
+                </ul>
+            </div>
+            <div class="col-md-4">
+                <h6 class="text-white fw-bold mb-2">Editorial Office</h6>
+                <p class="small text-secondary mb-1"><strong>Editor-in-Chief:</strong> Dr. Naresh Kumar Sharma</p>
+                <p class="small text-secondary mb-1">Bundi, Rajasthan, India</p>
+                <p class="small text-secondary mb-1"><strong>Official Email:</strong> rjbu201422015021@rajasthan.in</p>
+                <p class="small text-secondary mb-1"><strong>Email:</strong> nksharmaiitd@gmail.com</p>
+                <p class="small text-secondary mb-0"><strong>WhatsApp Desk:</strong> +91-9079224454</p>
+            </div>
+        </div>
+        <div class="pt-3 text-center small text-secondary">
+            <p class="mb-1">This journal is licensed under a <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">Creative Commons Attribution 4.0 International License (CC BY 4.0)</a>.</p>
+            <p class="mb-0">&copy; 2026 Journal of Sustainable Science, Engineering and Management (JSSEM). All Rights Reserved.</p>
+        </div>
     </div>
 </footer>
 

@@ -1,14 +1,73 @@
 {% extends 'base.html' %}
-{% block title %}Author Guidelines - JSSEM{% endblock %}
+{% block title %}Author Guidelines & Journal Policies - JSSEM{% endblock %}
 
 {% block content %}
 <div class="content-card">
-    <h4 class="fw-bold mb-3">Author Guidelines</h4>
-    <ol class="text-muted small">
-        <li class="mb-2"><strong>Article Categories:</strong> Authors may submit Original Research Articles, Review Articles, Short Communications, or Case Studies / Technical Notes.</li>
-        <li class="mb-2"><strong>File Format:</strong> Manuscripts must be prepared in English (UK) and uploaded strictly in MS Word (<code>.doc</code> or <code>.docx</code>) format (maximum 15 MB).</li>
-        <li class="mb-2"><strong>Manuscript Structure:</strong> Include Title, Author Names &amp; Affiliations, Abstract (150–250 words), 4–6 Keywords, Introduction, Methodology, Results &amp; Discussion, Conclusion, and References.</li>
-        <li class="mb-0"><strong>Submission Process:</strong> Register as an <strong>Author</strong> on the portal and submit your manuscript online. You can track status updates directly from your Author Dashboard.</li>
-    </ol>
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+        <div>
+            <h4 class="fw-bold mb-1">Author Guidelines &amp; Journal Policies</h4>
+            <p class="text-muted small mb-0">Journal of Sustainable Science, Engineering and Management (JSSEM)</p>
+        </div>
+        <a href="{% url 'submit_paper' %}" class="btn btn-primary btn-sm fw-semibold">
+            Submit Manuscript &rarr;
+        </a>
+    </div>
+
+    <div class="d-flex flex-wrap gap-2 mb-4 pb-3 border-bottom">
+        <a href="#author-guidelines" class="btn btn-outline-secondary btn-sm">Author Guidelines</a>
+        <a href="#publication-ethics" class="btn btn-outline-secondary btn-sm">Publication Ethics</a>
+        <a href="#peer-review" class="btn btn-outline-secondary btn-sm">Peer Review Process</a>
+        <a href="#plagiarism" class="btn btn-outline-secondary btn-sm">Plagiarism Policy</a>
+        <a href="#open-access" class="btn btn-outline-secondary btn-sm">Open Access Policy</a>
+        <a href="#apc" class="btn btn-outline-secondary btn-sm">Publication Charges (APC: NIL)</a>
+    </div>
+
+    <div id="author-guidelines" class="mb-4 pb-3 border-bottom">
+        <h5 class="fw-bold text-primary mb-2">1. Author Guidelines</h5>
+        <ul class="small text-muted mb-0" style="line-height: 1.7;">
+            <li><strong>Accepted File Format:</strong> Manuscripts must be submitted strictly in Microsoft Word format (<code>.doc</code> or <code>.docx</code>) through the online submission portal.</li>
+            <li><strong>Manuscript Structure:</strong> Title, Author Names &amp; Institutional Affiliations, Corresponding Author Email, Abstract (150&ndash;250 words), 4&ndash;6 Keywords, Introduction, Methodology, Results &amp; Discussion, Conclusion, and References.</li>
+            <li><strong>Accepted Article Categories:</strong> Original Research Articles, Review Articles, Short Communications, and Case Studies / Technical Notes.</li>
+            <li><strong>Language Quality:</strong> Manuscripts must be written in clear, grammatically sound English. Authors needing pre-submission language refinement may utilize our <a href="{% url 'english_editing' %}">English Language Editing Services</a>.</li>
+        </ul>
+    </div>
+
+    <div id="publication-ethics" class="mb-4 pb-3 border-bottom">
+        <h5 class="fw-bold text-primary mb-2">2. Publication Ethics &amp; Malpractice Statement</h5>
+        <p class="small text-muted mb-0" style="line-height: 1.7;">
+            All manuscripts submitted to <strong>JSSEM</strong> undergo a rigorous double-blind peer-review process and are expected to adhere strictly to international standards of academic integrity and publication ethics. Every submission is screened for originality and plagiarism prior to editorial evaluation. Once cleared by the Editorial Board, manuscripts are reviewed anonymously by independent domain experts, keeping the identities of both authors and reviewers strictly confidential. JSSEM maintains a zero-tolerance policy toward data fabrication, falsification, duplicate submission, and unethical authorship practices.
+        </p>
+    </div>
+
+    <div id="peer-review" class="mb-4 pb-3 border-bottom">
+        <h5 class="fw-bold text-primary mb-2">3. Double-Blind Peer Review Process</h5>
+        <ol class="small text-muted mb-0" style="line-height: 1.7;">
+            <li><strong>Initial Editorial &amp; Plagiarism Screening:</strong> The Editorial Office verifies manuscript formatting (<code>.doc</code> / <code>.docx</code>), scope alignment, and originality compliance.</li>
+            <li><strong>Double-Blind Expert Evaluation:</strong> Eligible manuscripts are assigned to at least two independent subject experts while concealing author and reviewer identities.</li>
+            <li><strong>Editorial Decision:</strong> Based on reviewer evaluations, the Editor-in-Chief issues a decision &mdash; <em>Accept</em>, <em>Minor Revision</em>, <em>Major Revision</em>, or <em>Reject</em>.</li>
+            <li><strong>Final Copyediting &amp; Online Publication:</strong> Accepted papers undergo final language and layout checks before immediate open-access publication in the upcoming monthly issue.</li>
+        </ol>
+    </div>
+
+    <div id="plagiarism" class="mb-4 pb-3 border-bottom">
+        <h5 class="fw-bold text-primary mb-2">4. Plagiarism Policy</h5>
+        <p class="small text-muted mb-0" style="line-height: 1.7;">
+            <strong>JSSEM</strong> strictly prohibits plagiarism in any form, including verbatim copying, unattributed paraphrasing, self-plagiarism, and figure or data duplication. All incoming manuscripts are checked using similarity detection tools before peer review. Submissions exceeding acceptable similarity thresholds or exhibiting unethical text recycling are returned to the authors or rejected immediately. Authors are solely responsible for ensuring that their work is entirely original and that all external sources are properly cited.
+        </p>
+    </div>
+
+    <div id="open-access" class="mb-4 pb-3 border-bottom">
+        <h5 class="fw-bold text-primary mb-2">5. Open Access &amp; Licensing Policy</h5>
+        <p class="small text-muted mb-0" style="line-height: 1.7;">
+            <strong>JSSEM</strong> is a fully open-access journal committed to the free global exchange of scientific knowledge. All published articles are immediately and permanently available online to read, download, share, and cite without subscription barriers. Articles are published under the <strong>Creative Commons Attribution 4.0 International License (CC BY 4.0)</strong>, allowing unrestricted educational and research reuse provided the original authors and source journal are properly credited.
+        </p>
+    </div>
+
+    <div id="apc">
+        <h5 class="fw-bold text-success mb-2">6. Article Processing Charges (APC: NIL)</h5>
+        <p class="small text-muted mb-0" style="line-height: 1.7;">
+            To support inclusive and barrier-free academic publishing, <strong>JSSEM charges NIL (&#8377;0 / $0) Article Processing Charges</strong>. There are no fees for manuscript submission, peer review, online hosting, or open-access publication.
+        </p>
+    </div>
 </div>
 {% endblock %}
