@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load static %}
 {% block title %}English Language Editing Services - IJSSEM{% endblock %}
 
 {% block content %}
@@ -9,46 +10,45 @@
             <p class="text-muted small mb-0">Academic Language Proofreading, Grammar Refinement &amp; Manuscript Copyediting &bull; IJSSEM</p>
         </div>
         <a href="{% url 'editorial_board' %}" class="btn btn-outline-primary btn-sm fw-semibold">
-            &larr; View Editorial Board
+            &larr; Editorial Board
         </a>
     </div>
 
     <div class="p-3 bg-light rounded-3 border border-info mb-4">
-        <span class="badge bg-info text-dark mb-2">Language Editor &bull; English Editing Services</span>
-        <h5 class="fw-bold mb-1 text-dark">Dr. Ravi Vaishnav</h5>
-        <p class="small fw-semibold text-secondary mb-1">Assistant Professor (English)</p>
-        <p class="small text-secondary mb-1">PhD, MSc (English Literature), NET JRF &amp; SET</p>
-        <p class="small text-muted mb-1">Govt. Girls College, Bundi, Rajasthan</p>
-        <p class="small text-muted mb-1"><strong>Official Email:</strong> rjbu201710003864@rajasthan.in</p>
-        <p class="small text-muted mb-0"><strong>Email:</strong> ravivaishnav.literature@gmail.com</p>
+        <div class="d-flex flex-column flex-sm-row align-items-sm-center gap-3">
+            <img src="{% static 'images/ravi_vaishnav.jpeg' %}" alt="Dr. Ravi Vaishnav" class="rounded-3 border border-info shadow-sm" style="width: 105px; height: 122px; object-fit: cover; object-position: top; flex-shrink: 0;">
+            <div>
+                <span class="badge bg-info text-dark mb-2">Co-Editor &amp; English Language Editing Lead</span>
+                <h5 class="fw-bold mb-1 text-dark">Dr. Ravi Vaishnav</h5>
+                <p class="small fw-semibold text-secondary mb-1">Assistant Professor (English)</p>
+                <p class="small text-secondary mb-1">PhD, MSc (English Literature), NET JRF &amp; SET</p>
+                <p class="small text-muted mb-1">Govt. Girls College, Bundi, Rajasthan</p>
+                <p class="small text-muted mb-1"><strong>Official Email:</strong> rjbu20171003864@rajasthan.in</p>
+                <p class="small text-muted mb-0"><strong>Email:</strong> ravivaishnav.literature@gmail.com</p>
+            </div>
+        </div>
     </div>
 
     <div class="row g-3 mb-4">
         <div class="col-md-6">
             <div class="p-3 border rounded-3 h-100">
-                <h6 class="fw-bold text-primary mb-2">Scope of English Editing Support</h6>
-                <ul class="small text-muted ps-3 mb-0">
-                    <li class="mb-2"><strong>Grammar &amp; Mechanics:</strong> Comprehensive correction of grammar, punctuation, spelling, and UK/academic English consistency.</li>
-                    <li class="mb-2"><strong>Clarity &amp; Academic Tone:</strong> Sentence restructuring, vocabulary enhancement, and logical flow improvement for scholarly manuscripts.</li>
+                <h6 class="fw-bold text-primary mb-2">Scope of Language Editing</h6>
+                <ul class="small text-muted mb-0 ps-3" style="line-height: 1.7;">
+                    <li class="mb-2"><strong>Grammar &amp; Syntax Correction:</strong> Comprehensive review of sentence structure, tense consistency, punctuation, and academic vocabulary.</li>
+                    <li class="mb-2"><strong>Readability &amp; Flow Enhancement:</strong> Improving technical clarity and logical coherence across research sections without altering scientific meaning.</li>
                     <li class="mb-2"><strong>Formatting &amp; Style Alignment:</strong> Ensuring adherence to IJSSEM author guidelines, citations, and abstract clarity.</li>
-                    <li class="mb-0"><strong>Pre-Publication Review:</strong> Final language quality check prior to peer review or final typesetting.</li>
                 </ul>
             </div>
         </div>
 
         <div class="col-md-6">
             <div class="p-3 border rounded-3 h-100">
-                <h6 class="fw-bold text-primary mb-2">How to Request Language Editing</h6>
-                <ol class="small text-muted ps-3 mb-3">
+                <h6 class="fw-bold text-primary mb-2">How to Request Language Support</h6>
+                <ol class="small text-muted mb-0 ps-3" style="line-height: 1.7;">
                     <li class="mb-2">Prepare your manuscript in MS Word (<code>.doc</code> or <code>.docx</code>) format following IJSSEM guidelines.</li>
-                    <li class="mb-2">Send your manuscript or language editing inquiry directly to the Language Editor via email.</li>
-                    <li class="mb-0">Once language refinement is complete, upload the final <code>.doc</code> / <code>.docx</code> manuscript through the online submission portal.</li>
+                    <li class="mb-2">Send your manuscript or language editing inquiry directly to <strong>ravivaishnav.literature@gmail.com</strong> or <strong>rjbu20171003864@rajasthan.in</strong> with the subject line <em>"IJSSEM English Editing Request"</em>.</li>
+                    <li class="mb-0">Receive editorial language feedback prior to final peer-review or publication formatting.</li>
                 </ol>
-                <div class="p-2 bg-light rounded border small text-muted">
-                    <strong>Direct Contact for Editing Queries:</strong><br>
-                    <strong>Official Email:</strong> rjbu201710003864@rajasthan.in<br>
-                    <strong>Email:</strong> ravivaishnav.literature@gmail.com
-                </div>
             </div>
         </div>
     </div>
@@ -57,7 +57,9 @@
         <p class="small text-muted mb-0">
             Ready to submit your prepared MS Word (<code>.doc</code> / <code>.docx</code>) manuscript to IJSSEM?
         </p>
-        <a href="{% url 'submit_paper' %}" class="btn btn-primary btn-sm fw-semibold">Submit Manuscript</a>
+        <a href="{% url 'submit_paper' %}" class="btn btn-primary btn-sm fw-semibold">
+            Proceed to Manuscript Submission &rarr;
+        </a>
     </div>
 </div>
 {% endblock %}
