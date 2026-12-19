@@ -98,6 +98,9 @@
                         <li><a class="dropdown-item" href="{% url 'publication_charges' %}">Publication Charges (APC: NIL)</a></li>
                     </ul>
                 </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.url_name == 'contact' %}active{% endif %}" href="{% url 'contact' %}">Contact Us</a>
+                </li>
 
                 <li class="nav-item my-1 my-xl-0 ms-xl-1">
                     <button type="button" class="btn-flyer" data-bs-toggle="modal" data-bs-target="#flyerModal">
@@ -203,6 +206,7 @@
                     <li><a href="{% url 'archive' %}">Monthly Archive</a></li>
                     <li><a href="{% url 'submit_paper' %}">Submit Manuscript</a></li>
                     <li><a href="{% url 'guidelines' %}">Author &amp; Ethics Guidelines</a></li>
+                    <li><a href="{% url 'contact' %}">Contact Us</a></li>
                 </ul>
             </div>
             <div class="col-md-4">

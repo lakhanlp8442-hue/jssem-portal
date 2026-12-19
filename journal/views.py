@@ -110,3 +110,7 @@ def publication_charges_view(request):
 def article_detail_view(request, pk):
     article = get_object_or_404(PublishedArticle, pk=pk, is_deleted=False)
     return render(request, 'journal/article_detail.html', {'article': article})
+
+
+def contact_view(request):
+    return render(request, 'journal/contact.html')

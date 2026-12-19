@@ -12,6 +12,7 @@ urlpatterns = [
     path('editor-policy/', views.editor_policy_view, name='editor_policy'),
     path('guidelines/', views.guidelines_view, name='guidelines'),
     path('author-guidelines/', views.author_guidelines_view, name='author_guidelines'),
+    path('contact-us/', views.contact_view, name='contact'),
     path('publication-ethics/', views.publication_ethics_view, name='publication_ethics'),
     path('peer-review-process/', views.peer_review_view, name='peer_review'),
     path('plagiarism-policy/', views.plagiarism_policy_view, name='plagiarism_policy'),
