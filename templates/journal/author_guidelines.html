@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Author Guidelines - IJSSEM{% endblock %}
+
+{% block content %}
+<div class="content-card">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 pb-3 border-bottom gap-2">
+        <div>
+            <h4 class="fw-bold text-primary mb-1">Author Guidelines</h4>
+            <p class="text-muted small mb-0">International Journal of Sustainable Science, Engineering and Management (IJSSEM)</p>
+        </div>
+        <a href="{% url 'submit_paper' %}" class="btn btn-primary btn-sm fw-semibold">
+            Submit Manuscript &rarr;
+        </a>
+    </div>
+    <ul class="small text-muted mb-0" style="line-height: 1.8;">
+        <li><strong>Accepted File Format:</strong> Manuscripts must be submitted strictly in Microsoft Word format (<code>.doc</code> or <code>.docx</code>) through the online submission portal.</li>
+        <li><strong>Manuscript Structure:</strong> Title, Author Names &amp; Institutional Affiliations, Corresponding Author Email, Abstract (150&ndash;250 words), 4&ndash;6 Keywords, Introduction, Methodology, Results &amp; Discussion, Conclusion, and References.</li>
+        <li><strong>Accepted Article Categories:</strong> Original Research Articles, Review Articles, Short Communications, and Case Studies / Technical Notes.</li>
+        <li><strong>Language Quality:</strong> Manuscripts must be written in clear, grammatically sound English. Authors needing pre-submission language refinement may utilize our <a href="{% url 'english_editing' %}">English Language Editing Services</a>.</li>
+    </ul>
+</div>
+{% endblock %}

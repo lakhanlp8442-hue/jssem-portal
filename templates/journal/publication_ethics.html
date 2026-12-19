@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Publication Ethics &amp; Malpractice Statement - IJSSEM{% endblock %}
+
+{% block content %}
+<div class="content-card">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 pb-3 border-bottom gap-2">
+        <div>
+            <h4 class="fw-bold text-primary mb-1">Publication Ethics &amp; Malpractice Statement</h4>
+            <p class="text-muted small mb-0">International Journal of Sustainable Science, Engineering and Management (IJSSEM)</p>
+        </div>
+        <a href="{% url 'submit_paper' %}" class="btn btn-primary btn-sm fw-semibold">
+            Submit Manuscript &rarr;
+        </a>
+    </div>
+    <p class="small text-muted mb-0" style="line-height: 1.8;">
+        All manuscripts submitted to <strong>IJSSEM</strong> undergo a rigorous double-blind peer-review process and are expected to adhere strictly to international standards of academic integrity and publication ethics. Every submission is screened for originality and plagiarism prior to editorial evaluation. Once cleared by the Editorial Board, manuscripts are reviewed anonymously by independent domain experts, keeping the identities of both authors and reviewers strictly confidential. IJSSEM maintains a zero-tolerance policy toward data fabrication, falsification, duplicate submission, and unethical authorship practices.
+    </p>
+</div>
+{% endblock %}

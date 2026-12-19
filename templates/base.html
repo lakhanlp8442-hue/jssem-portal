@@ -85,17 +85,17 @@
                     <a class="nav-link {% if request.resolver_match.url_name == 'editor_policy' %}active{% endif %}" href="{% url 'editor_policy' %}">Editor Policy</a>
                 </li>
                 <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle {% if request.resolver_match.url_name == 'guidelines' %}active{% endif %}" href="{% url 'guidelines' %}" id="guidelinesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    <a class="nav-link dropdown-toggle {% if request.resolver_match.url_name in 'guidelines author_guidelines publication_ethics peer_review plagiarism_policy open_access_policy publication_charges' %}active{% endif %}" href="{% url 'guidelines' %}" id="guidelinesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                         Guidelines
                     </a>
                     <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="guidelinesDropdown">
                         <li><a class="dropdown-item" href="{% url 'about' %}">Aims &amp; Scope</a></li>
-                        <li><a class="dropdown-item" href="{% url 'guidelines' %}#author-guidelines">Author Guidelines</a></li>
-                        <li><a class="dropdown-item" href="{% url 'guidelines' %}#publication-ethics">Publication Ethics</a></li>
-                        <li><a class="dropdown-item" href="{% url 'guidelines' %}#peer-review">Peer Review Process</a></li>
-                        <li><a class="dropdown-item" href="{% url 'guidelines' %}#plagiarism">Plagiarism Policy</a></li>
-                        <li><a class="dropdown-item" href="{% url 'guidelines' %}#open-access">Open Access Policy</a></li>
-                        <li><a class="dropdown-item" href="{% url 'guidelines' %}#apc">Publication Charges (APC: NIL)</a></li>
+                        <li><a class="dropdown-item" href="{% url 'author_guidelines' %}">Author Guidelines</a></li>
+                        <li><a class="dropdown-item" href="{% url 'publication_ethics' %}">Publication Ethics</a></li>
+                        <li><a class="dropdown-item" href="{% url 'peer_review' %}">Peer Review Process</a></li>
+                        <li><a class="dropdown-item" href="{% url 'plagiarism_policy' %}">Plagiarism Policy</a></li>
+                        <li><a class="dropdown-item" href="{% url 'open_access_policy' %}">Open Access Policy</a></li>
+                        <li><a class="dropdown-item" href="{% url 'publication_charges' %}">Publication Charges (APC: NIL)</a></li>
                     </ul>
                 </li>
 

@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Plagiarism Policy - IJSSEM{% endblock %}
+
+{% block content %}
+<div class="content-card">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 pb-3 border-bottom gap-2">
+        <div>
+            <h4 class="fw-bold text-primary mb-1">Plagiarism Policy</h4>
+            <p class="text-muted small mb-0">International Journal of Sustainable Science, Engineering and Management (IJSSEM)</p>
+        </div>
+        <a href="{% url 'submit_paper' %}" class="btn btn-primary btn-sm fw-semibold">
+            Submit Manuscript &rarr;
+        </a>
+    </div>
+    <p class="small text-muted mb-0" style="line-height: 1.8;">
+        <strong>IJSSEM</strong> strictly prohibits plagiarism in any form, including verbatim copying, unattributed paraphrasing, self-plagiarism, and figure or data duplication. All incoming manuscripts are checked using similarity detection tools before peer review. Submissions exceeding acceptable similarity thresholds or exhibiting unethical text recycling are returned to the authors or rejected immediately. Authors are solely responsible for ensuring that their work is entirely original and that all external sources are properly cited.
+    </p>
+</div>
+{% endblock %}

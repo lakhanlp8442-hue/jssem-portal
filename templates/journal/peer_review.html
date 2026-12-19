@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Double-Blind Peer Review Process - IJSSEM{% endblock %}
+
+{% block content %}
+<div class="content-card">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 pb-3 border-bottom gap-2">
+        <div>
+            <h4 class="fw-bold text-primary mb-1">Double-Blind Peer Review Process</h4>
+            <p class="text-muted small mb-0">International Journal of Sustainable Science, Engineering and Management (IJSSEM)</p>
+        </div>
+        <a href="{% url 'submit_paper' %}" class="btn btn-primary btn-sm fw-semibold">
+            Submit Manuscript &rarr;
+        </a>
+    </div>
+    <ol class="small text-muted mb-0" style="line-height: 1.8;">
+        <li><strong>Initial Editorial &amp; Plagiarism Screening:</strong> The Editorial Office verifies manuscript formatting (<code>.doc</code> / <code>.docx</code>), scope alignment, and originality compliance.</li>
+        <li><strong>Double-Blind Expert Evaluation:</strong> Eligible manuscripts are assigned to at least two independent subject experts while concealing author and reviewer identities.</li>
+        <li><strong>Editorial Decision:</strong> Based on reviewer evaluations, the Editor-in-Chief issues a decision &mdash; <em>Accept</em>, <em>Minor Revision</em>, <em>Major Revision</em>, or <em>Reject</em>.</li>
+        <li><strong>Final Copyediting &amp; Online Publication:</strong> Accepted papers undergo final language and layout checks before immediate open-access publication in the upcoming monthly issue.</li>
+    </ol>
+</div>
+{% endblock %}

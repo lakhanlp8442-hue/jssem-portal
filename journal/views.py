@@ -83,6 +83,30 @@ def guidelines_view(request):
     return render(request, 'journal/guidelines.html')
 
 
+def author_guidelines_view(request):
+    return render(request, 'journal/author_guidelines.html')
+
+
+def publication_ethics_view(request):
+    return render(request, 'journal/publication_ethics.html')
+
+
+def peer_review_view(request):
+    return render(request, 'journal/peer_review.html')
+
+
+def plagiarism_policy_view(request):
+    return render(request, 'journal/plagiarism_policy.html')
+
+
+def open_access_policy_view(request):
+    return render(request, 'journal/open_access_policy.html')
+
+
+def publication_charges_view(request):
+    return render(request, 'journal/publication_charges.html')
+
+
 def article_detail_view(request, pk):
     article = get_object_or_404(PublishedArticle, pk=pk, is_deleted=False)
     return render(request, 'journal/article_detail.html', {'article': article})
